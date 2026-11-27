@@ -1,0 +1,18 @@
+name: Manual create crate dist
+on:
+  push:
+    tags:
+      - '**'
+
+jobs:
+  crate-dist:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Create crate dist
+        uses: projg2/crate-dist-action@v1
+        with:
+          directories: .
+          dist-filename: ${{ github.event.repository.name }}-${{ github.ref_name }}-crates.tar.xz
+          run-cargo-update: true
